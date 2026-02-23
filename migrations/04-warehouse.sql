@@ -9,12 +9,9 @@ USE ace_ventura;
 START TRANSACTION;
 
 -- Clean up the database
-DROP VIEW IF EXISTS inventory_details;
-DROP TABLE IF EXISTS inventory;
-DROP TABLE IF EXISTS warehouses;
 
 -- Table for locations
-CREATE TABLE warehouses (
+CREATE TABLE IF NOT EXISTS warehouses (
     warehouse_id INTEGER AUTO_INCREMENT PRIMARY KEY,
     city VARCHAR(100) NOT NULL,
     adress VARCHAR(255) NOT NULL,
@@ -30,7 +27,7 @@ INSERT INTO warehouses (city, adress, postal_code, phone_number) VALUES
 ('Malmö', 'Södra vägen 22', '211 44', '040-55 44 33');
 
 -- Table for stock balances
-CREATE TABLE inventory (
+CREATE TABLE IF NOT EXISTS inventory (
     inventory_id INTEGER PRIMARY KEY AUTO_INCREMENT,
     warehouse_id INTEGER,
     sku VARCHAR(8) NOT NULL,
@@ -54,16 +51,5 @@ VALUES
 (2, 'TOY001', 5),
 (2, 'SER002', 0),
 (3, 'VIB001', 100)
-
-ON DUPLICATE KEY UPDATE stock_quantity = VALUES(stock_quantity);
-
-CREATE VIEW  inventory_details AS
-SELECT
-    war.city AS warehouse_city,
-    inv.sku AS product_sku,
-    inv.stock_quantity AS current_stock
-FROM warehouses AS war
-JOIN inventory AS inv
-    ON war.warehouse_id = inv.warehouse_id;
 
 COMMIT;
