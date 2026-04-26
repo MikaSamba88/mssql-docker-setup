@@ -1,2 +1,23 @@
-.env
+# --- Database Data (Viktigast!) ---
+data/
+*.mdf
+*.ldf
+*.ndf
 
+# --- Secrets & Environment Variables ---
+.env
+.env.local
+
+# --- Docker ---
+.docker/
+docker-compose.override.yml
+
+# --- System & IDE ---
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# --- Logs ---
+logs/
+*.log
